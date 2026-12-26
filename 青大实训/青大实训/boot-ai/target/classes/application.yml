@@ -16,7 +16,7 @@ spring:
     # 智慧助手账号、会话、消息表：启动时自动建表并初始化默认账号（脚本幂等）
     sql:
         init:
-            mode: always
+            mode: never
             encoding: UTF-8
             schema-locations: classpath:schema.sql
             data-locations: classpath:data.sql
