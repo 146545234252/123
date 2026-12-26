@@ -19,7 +19,7 @@ public class RegisterDTO {
     private String username;
 
     /**
-     * 密码（明文，由后端进行 MD5 加密）
+     * 密码（明文，后端直接明文存储）
      */
     @NotBlank(message = "密码不能为空")
     @Size(min = 6, max = 20, message = "密码长度需为6-20位")

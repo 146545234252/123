@@ -63,8 +63,13 @@
             height="100%"
         >
             <el-table-column label="序号" prop="id" width="80"></el-table-column>
-            <el-table-column label="用户名" prop="username" min-width="140"></el-table-column>
-            <el-table-column label="昵称" prop="realname" min-width="140"></el-table-column>
+            <el-table-column label="昵称" prop="realname" min-width="140" class-name="col-realname"></el-table-column>
+            <el-table-column label="用户名" prop="username" min-width="140" class-name="col-username"></el-table-column>
+            <el-table-column label="密码" prop="password" min-width="220" class-name="col-password">
+                <template #default="scope">
+                    <PasswordCell :key="`${scope.row.id}-${scope.row.password ?? ''}`" :password="scope.row.password" />
+                </template>
+            </el-table-column>
             <el-table-column label="角色" prop="roleName" width="110">
                 <template #default="scope">
                     <el-tag class="sticker-tag" :class="scope.row.role === 1 ? 'is-admin' : 'is-user'">
@@ -213,6 +218,7 @@ import {
     updateUser,
 } from '@/api/user'
 import type { UserItem, UserPayload, UserQuery } from '@/api/user'
+import PasswordCell from '@/components/PasswordCell.vue'
 
 const roleOptions = [
     { label: '管理员', value: 1 },
@@ -695,12 +701,12 @@ onMounted(() => {
 .layout-user :deep(.el-table td.el-table__cell:last-child .cell){
     padding-right: 18px;
 }
-.layout-user :deep(.el-table td.el-table__cell:nth-child(2) .cell){
+.layout-user :deep(.el-table td.el-table__cell.col-username .cell){
     color: #3a3a34;
     font-weight: 600;
     letter-spacing: 0.01em;
 }
-.layout-user :deep(.el-table td.el-table__cell:nth-child(3) .cell){
+.layout-user :deep(.el-table td.el-table__cell.col-realname .cell){
     color: #74756d;
 }
 .layout-user :deep(.el-table .el-button){

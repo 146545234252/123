@@ -16,7 +16,7 @@ public class LoginDTO {
     private String username;
 
     /**
-     * 密码（明文，由后端进行 MD5 加密后比对）
+     * 密码（明文，后端与库中密码直接比对）
      */
     @NotBlank(message = "密码不能为空")
     private String password;

@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 
 /**
@@ -27,9 +26,8 @@ public class User {
     private String username;
 
     /**
-     * 密码（MD5 加密后存储，响应时不返回）
+     * 密码（明文存储；用户管理列表展示需要，响应时返回）
      */
-    @JsonIgnore
     private String password;
 
     /**

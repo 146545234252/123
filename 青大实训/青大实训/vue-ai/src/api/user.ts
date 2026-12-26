@@ -5,6 +5,8 @@ export interface UserItem {
   id: number
   username: string
   realname: string
+  /** 密码（MD5 密文，由管理/详情接口返回，用于列表展示） */
+  password?: string
   role: number
   roleName?: string
   status: number

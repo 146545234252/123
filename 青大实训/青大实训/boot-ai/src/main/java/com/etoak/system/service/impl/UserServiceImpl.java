@@ -1,7 +1,6 @@
 package com.etoak.system.service.impl;
 
 import cn.hutool.core.util.StrUtil;
-import cn.hutool.crypto.SecureUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
@@ -94,8 +93,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setUsername(dto.getUsername().trim());
         user.setRealname(dto.getRealname().trim());
         user.setRole(dto.getRole());
-        // 密码 MD5 加密存储
-        user.setPassword(SecureUtil.md5(dto.getPassword()));
+        // 密码明文存储（用户管理列表需要展示明文）
+        user.setPassword(dto.getPassword());
         user.setStatus(dto.getStatus() == null ? STATUS_ENABLE : dto.getStatus());
 
         this.save(user);
@@ -126,12 +125,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (dto.getStatus() != null) {
             user.setStatus(dto.getStatus());
         }
-        // 密码留空表示不修改；填写了新密码则 MD5 加密后更新
+        // 密码留空表示不修改；填写了新密码则明文更新
         if (StrUtil.isNotBlank(dto.getPassword())) {
             if (dto.getPassword().length() < 6 || dto.getPassword().length() > 20) {
                 throw new CustomException("密码长度需为6-20位");
             }
-            user.setPassword(SecureUtil.md5(dto.getPassword()));
+            user.setPassword(dto.getPassword());
         }
 
         this.updateById(user);
@@ -175,8 +174,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         user.setUsername(dto.getUsername().trim());
         user.setRealname(dto.getRealname().trim());
         user.setRole(dto.getRole());
-        // 密码 MD5 加密存储
-        user.setPassword(SecureUtil.md5(dto.getPassword()));
+        // 密码明文存储（用户管理列表需要展示明文）
+        user.setPassword(dto.getPassword());
         // 新注册用户默认启用
         user.setStatus(STATUS_ENABLE);
 
@@ -189,8 +188,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         if (user == null) {
             throw new CustomException("账号错误！");
         }
-        // 明文密码 MD5 加密后与库中密文比对
-        if (!user.getPassword().equals(SecureUtil.md5(password))) {
+        // 明文密码与库中密码直接比对
+        if (user.getPassword() == null || !user.getPassword().equals(password)) {
             throw new CustomException("密码错误！");
         }
         if (user.getStatus() != null && user.getStatus() == STATUS_DISABLE) {
