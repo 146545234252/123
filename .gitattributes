@@ -1,0 +1,21 @@
+# 默认：让 Git 自动判断文本文件并标准化为 LF
+* text=auto
+
+# 明确指定需要 LF 的文件类型（跨平台安全）
+*.java text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.properties text eol=lf
+*.sh text eol=lf
+
+# 明确指定需要 CRLF 的文件类型（Windows 批处理）
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制文件：禁止 Git 尝试转换
+*.jpg binary
+*.png binary
+*.jar binary
+*.class binary

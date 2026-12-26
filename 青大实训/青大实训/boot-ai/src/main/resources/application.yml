@@ -1,0 +1,48 @@
+# yml - yaml - Yet Another Markup Language
+server:
+    port: 8080
+
+spring:
+    datasource:
+        driver-class-name: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql:///qd1224?serverTimezone=Asia/Shanghai
+        username: root
+        password: 123456
+
+    servlet:
+        multipart:
+            max-file-size: 2MB
+
+    # 智慧助手账号、会话、消息表：启动时自动建表并初始化默认账号（脚本幂等）
+    sql:
+        init:
+            mode: always
+            encoding: UTF-8
+            schema-locations: classpath:schema.sql
+            data-locations: classpath:data.sql
+            continue-on-error: false
+
+    ai:
+        zhipuai:
+            api-key: a5cb3435d41c497eb7c6071521a41911.sURaAZn1L84L73UH
+            chat:
+                options:
+                    model: glm-4-flash
+                    temperature: 0.7
+
+mybatis-plus:
+    mapper-locations: classpath:mapper/**/*.xml
+    type-aliases-package: com.etoak
+    configuration:
+        map-underscore-to-camel-case: true
+        log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+image:
+    upload-dir: d:/upload/test
+    prefix: /pics
+    type-list:
+        - image/png
+        - image/jpeg
+file:
+    upload-dir: d:/upload/test
+    prefix: /file
